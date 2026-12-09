@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-pi",
+  "name": "Obsidian Pi",
+  "version": "0.1.0",
+  "minAppVersion": "1.7.0",
+  "description": "Pi Agent inside Obsidian: a mobile-first agent harness that reads, searches and edits your vault with the official Pi agent loop.",
+  "author": "Hiyomi-Kuro",
+  "authorUrl": "https://github.com/Hiyomi-Kuro",
+  "isDesktopOnly": false
+}
