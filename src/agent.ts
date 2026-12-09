@@ -305,7 +305,15 @@ export class AgentController {
 	async send(text: string, attachments: ImageContent[] = []): Promise<void> {
 		const trimmed = text.trim();
 		if (!trimmed && attachments.length === 0) return;
-		if (!this.agent) await this.ensureSession();
+		if (!this.agent) {
+			try {
+				await this.ensureSession();
+			} catch (error) {
+				this.error = error instanceof Error ? error.message : String(error);
+				this.notify();
+				return;
+			}
+		}
 		if (!this.agent) {
 			this.error = "No agent available. Configure a model first.";
 			this.notify();
