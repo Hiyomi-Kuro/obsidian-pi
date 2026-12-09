@@ -34,7 +34,11 @@ export default class PiPlugin extends Plugin {
 		this.addRibbonIcon("sparkles", "Open Obsidian Pi", () => void this.openChat());
 		this.registerCommands();
 		this.addSettingTab(new PiSettingTab(this.app, this, this.registry, () => this.toolServices()));
-		this.app.workspace.onLayoutReady(() => void this.controller.ensureSession().catch((error) => console.warn("[obsidian-pi]", error)));
+		this.app.workspace.onLayoutReady(() => {
+			if (this.settings.activeProviderId && this.settings.activeModelId) {
+				void this.controller.ensureSession().catch((error) => console.warn("[obsidian-pi]", error));
+			}
+		});
 	}
 
 	onunload(): void {
