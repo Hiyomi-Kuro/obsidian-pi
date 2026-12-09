@@ -1,0 +1,246 @@
+/* Obsidian Pi — mobile-first, native Obsidian variables only. */
+
+.pi-chat {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 0;
+	gap: 0;
+}
+
+.pi-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	padding-top: calc(8px + var(--safe-area-inset-top, 0px));
+}
+
+.pi-header-titles {
+	min-width: 0;
+}
+
+.pi-title {
+	font-weight: 600;
+	font-size: var(--font-ui-medium);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.pi-status {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.pi-header-actions {
+	display: flex;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
+.pi-icon {
+	font-size: 16px;
+	padding: 6px 10px;
+	min-width: 36px;
+	min-height: 36px;
+}
+
+.pi-messages {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.pi-msg {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-width: 100%;
+}
+
+.pi-msg-user {
+	align-items: flex-end;
+}
+
+.pi-bubble {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	padding: 8px 12px;
+	border-radius: 14px;
+	max-width: 85%;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.pi-msg-assistant .pi-markdown {
+	background: var(--background-secondary);
+	border-radius: 12px;
+	padding: 8px 12px;
+	overflow-wrap: anywhere;
+}
+
+.pi-markdown > :first-child {
+	margin-top: 0;
+}
+
+.pi-markdown > :last-child {
+	margin-bottom: 0;
+}
+
+.pi-thinking,
+.pi-tool {
+	background: var(--background-secondary-alt);
+	border-radius: 8px;
+	padding: 6px 10px;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.pi-thinking summary,
+.pi-tool summary {
+	cursor: pointer;
+}
+
+.pi-tool-error summary {
+	color: var(--text-error);
+}
+
+.pi-tool pre {
+	max-height: 40vh;
+	overflow: auto;
+	white-space: pre-wrap;
+	font-size: var(--font-ui-smaller);
+}
+
+.pi-tool-call {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-accent);
+}
+
+.pi-error {
+	color: var(--text-error);
+	font-size: var(--font-ui-small);
+}
+
+.pi-composer {
+	border-top: 1px solid var(--background-modifier-border);
+	padding: 8px 12px;
+	padding-bottom: calc(8px + var(--safe-area-inset-bottom, 0px));
+	background: var(--background-primary);
+}
+
+.pi-input {
+	width: 100%;
+	resize: none;
+	min-height: 44px;
+	max-height: 40vh;
+	font-size: 16px; /* prevents iOS zoom on focus */
+	border-radius: 10px;
+}
+
+.pi-composer-row {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.pi-send,
+.pi-stop {
+	min-height: 40px;
+	min-width: 72px;
+}
+
+.pi-stop {
+	background: var(--background-modifier-error);
+	color: var(--text-on-accent);
+}
+
+/* Wide screens: keep the chat readable instead of edge to edge. */
+@media (min-width: 700px) {
+	.pi-messages,
+	.pi-composer {
+		max-width: 860px;
+		width: 100%;
+		margin: 0 auto;
+	}
+}
+
+/* Settings */
+.pi-provider-card {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	padding: 8px 12px;
+	margin-bottom: 12px;
+}
+
+.pi-provider-card h4 {
+	margin: 4px 0 8px;
+}
+
+.pi-modal-preview {
+	max-height: 45vh;
+	overflow: auto;
+	font-size: var(--font-ui-smaller);
+	white-space: pre-wrap;
+}
+
+.pi-modal-path {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	margin-bottom: 6px;
+}
+
+.pi-session-list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 60vh;
+	overflow: auto;
+}
+
+.pi-session-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	cursor: pointer;
+	background: var(--background-secondary);
+}
+
+.pi-session-row:hover {
+	background: var(--background-secondary-alt);
+}
+
+.pi-session-main {
+	flex: 1;
+	min-width: 0;
+}
+
+.pi-session-title {
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.pi-session-meta {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.pi-session-delete {
+	min-width: 36px;
+	min-height: 36px;
+}

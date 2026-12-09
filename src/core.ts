@@ -403,7 +403,7 @@ async function normalizeRequest(input: RequestInfo | URL, init?: RequestInit): P
 	return { url, method, headers, body, signal: init?.signal ?? request?.signal ?? undefined };
 }
 
-async function viaRequestUrl(app: App, request: NormalizedRequest): Promise<Response> {
+async function viaRequestUrl(_app: App, request: NormalizedRequest): Promise<Response> {
 	if (request.signal?.aborted) throw abortError();
 	let onAbort: (() => void) | undefined;
 	const aborted = new Promise<never>((_, reject) => {

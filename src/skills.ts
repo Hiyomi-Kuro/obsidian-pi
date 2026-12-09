@@ -87,17 +87,20 @@ export class SkillLoader {
 			slug,
 			path,
 			dir,
-			references: await this.children(`${dir}/references`),
-			assets: await this.children(`${dir}/assets`),
+			references: await this.children(`${dir}/references`, dir),
+			assets: await this.children(`${dir}/assets`, dir),
 			body: body.trim(),
 			mobileRestricted: RESTRICTED.test(raw),
 		};
 	}
 
-	private async children(folder: string): Promise<string[]> {
+	private async children(folder: string, skillDir: string): Promise<string[]> {
 		if (!(await this.app.vault.adapter.exists(folder))) return [];
 		const listing = await this.app.vault.adapter.list(folder);
-		return [...listing.files, ...listing.folders.flatMap((sub) => [sub])].map((file) => file.slice(folder.length + 1));
+		const prefix = `${skillDir}/`;
+		return [...listing.files, ...listing.folders.flatMap((sub) => [sub])]
+			.map((file) => (file.startsWith(prefix) ? file.slice(prefix.length) : file))
+			.sort();
 	}
 
 	async find(nameOrSlug: string): Promise<SkillEntry | undefined> {
@@ -118,7 +121,7 @@ export class SkillLoader {
 	}
 
 	async importMarkdown(slug: string, markdown: string): Promise<SkillEntry> {
-		const clean = slug.replace(/[^a-z0-9-_]/gi, "-").toLowerCase();
+		const clean = slug.replace(/[^a-z0-9-_]/gi, "-").replace(/^-+|-+$/g, "").toLowerCase();
 		if (!clean) throw new Error("Skill folder name is empty.");
 		await this.app.vault.adapter.mkdir(this.root());
 		const dir = `${this.root()}/${clean}`;

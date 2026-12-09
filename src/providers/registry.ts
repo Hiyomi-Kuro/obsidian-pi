@@ -88,7 +88,7 @@ export class ProviderRegistry {
 							apiKey: {
 								name: `${provider.name} API key`,
 								resolve: async ({ credential }) => {
-									const key = credential?.key?.trim() ?? (keyless ? "local" : undefined);
+									const key = credential?.key?.trim() ?? provider.apiKey.trim() ?? (keyless ? "local" : undefined);
 									if (!key) return undefined;
 									return { auth: { apiKey: key } };
 								},

@@ -1,6 +1,6 @@
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
 import { MarkdownView, TFile, parseYaml, stringifyYaml, type App } from "obsidian";
-import { VaultFs } from "./vault";
+import { VaultFs } from "./core";
 import {
 	PermissionManager,
 	baseName,
@@ -107,7 +107,7 @@ async function mutateFrontmatter(services: ToolServices, file: TFile, mutate: (f
 /* -------------------------------------------------------------- vault */
 
 export function createVaultTools(services: ToolServices): AgentTool[] {
-	const { app, fs, permissions, changes } = services;
+	const { fs, permissions, changes } = services;
 
 	const read: AgentTool = {
 		name: "read",
@@ -993,7 +993,7 @@ export function validateCanvas(canvas: Canvas): string[] {
 }
 
 export function createCanvasTools(services: ToolServices): AgentTool[] {
-	const { app, fs, permissions, changes } = services;
+	const { fs, permissions, changes } = services;
 
 	const load = async (rawPath: string, writable = false) => {
 		const path = writable ? permissions.assertWritable(rawPath) : permissions.canRead(rawPath);
@@ -1195,7 +1195,6 @@ export function createCanvasTools(services: ToolServices): AgentTool[] {
 		},
 	};
 
-	void app;
 	return [read, create, addNode, updateNode, removeNode, addEdge, validate];
 }
 
